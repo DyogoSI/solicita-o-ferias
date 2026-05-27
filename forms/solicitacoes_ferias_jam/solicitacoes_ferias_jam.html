@@ -4,10 +4,11 @@
     <title>Solicitação de Férias - JAM Engenharia</title>
     <meta charset="utf-8">
     
+    <link type="text/css" rel="stylesheet" href="/style-guide/css/fluig-style-guide.min.css"/>
     <script type="text/javascript" src="/portal/resources/js/jquery/jquery.js"></script>
     <script type="text/javascript" src="/portal/resources/js/jquery/jquery-ui.min.js"></script>
     <script type="text/javascript" src="/portal/resources/js/mustache/mustache-min.js"></script>
-
+    <script type="text/javascript" src="/style-guide/js/fluig-style-guide.min.js" charset="utf-8"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
@@ -16,12 +17,13 @@
         ========================================= */
         * { box-sizing: border-box; } 
         body, html { 
-            background: #ffffff !important;
+            background: #ffffff !important; 
             min-height: 100vh; 
-            font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
-            margin: 0; padding: 0; 
+            font-family: 'Segoe UI', Helvetica, Arial, sans-serif; 
+            margin: 0; 
+            padding: 0; 
+            overflow-x: hidden; 
         } 
-        
         form { padding: 40px 20px; max-width: 98%; margin: 0 auto; } 
         .container-fluid { width: 100%; } 
         .row { display: flex; flex-wrap: wrap; margin-right: -15px; margin-left: -15px; } 
@@ -37,11 +39,7 @@
         .col-md-12 { flex: 0 0 100%; max-width: 100%; padding: 0 15px; } 
         .form-group { margin-bottom: 15px; width: 100%; } 
         
-        @media (max-width: 768px) { 
-            .col-md-2, .col-md-3, .col-md-4, .col-md-5, .col-md-6, .col-md-7, .col-md-8, .col-md-9, .col-md-10 { 
-                flex: 0 0 100%; max-width: 100%; 
-            } 
-        } 
+        @media (max-width: 768px) { .col-md-2, .col-md-3, .col-md-4, .col-md-5, .col-md-6, .col-md-7, .col-md-8, .col-md-9, .col-md-10 { flex: 0 0 100%; max-width: 100%; } } 
         
         /* ========================================= 
            ESTRUTURA DE PAINÉIS
@@ -50,37 +48,40 @@
         .page-header h2 { font-weight: 800; color: #F29620; margin: 0; letter-spacing: 0.5px; text-transform: uppercase; font-size: 24px; } 
         
         .panel { border-radius: 12px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08); margin-bottom: 30px; background-color: #ffffff; overflow: hidden; display: block; width: 100%; border: none; } 
-        .panel-default > .panel-heading, .panel-primary > .panel-heading, #divReabertura .panel-heading { background-color: #2C75B9; color: white; border: none; } 
-        .painel-obs-dinamico > .panel-heading { background-color: #F29620; color: white; border: none; transition: background-color 0.3s; } 
-        .painel-correcao-dinamico > .panel-heading { background-color: #d9534f !important; color: white; border: none; transition: background-color 0.3s; } 
-        .painel-bpo-dinamico > .panel-heading { background-color: #1e5283 !important; color: white; border: none; transition: background-color 0.3s; } 
+        .panel-default > .panel-heading, .panel-primary > .panel-heading { background-color: #2C75B9; color: white; border: none; } 
         
         .panel-heading { padding: 18px 25px; } 
         .panel-title { font-size: 17px; font-weight: 700; color: #ffffff; display: flex; align-items: center; text-transform: uppercase; letter-spacing: 1px; margin: 0; } 
         .panel-body { padding: 30px 25px; } 
-        
-        /* Ajuste para ícones do FontAwesome nos títulos */
         .panel-title i { margin-right: 10px; font-size: 20px; color: #ffffff; } 
+
+        /* ========================================= 
+           AGRUPAMENTO E ORDENAÇÃO DO HISTÓRICO
+        ========================================= */
+        #historico-wrapper { display: flex; flex-direction: column; width: 100%; }
+        .historico-panel, .tabela-historico, .tabela-historico > tbody { display: contents; }
+        .tabela-historico > thead { display: none !important; }
+        .tabela-historico > tbody > tr { width: 100%; }
+        .tabela-historico > tbody > tr > td { display: block; width: 100%; padding: 0; border: none; }
         
         /* ========================================= 
-           FORMULÁRIOS
+           FORMULÁRIOS E ZOOM
         ========================================= */
         label { font-weight: 700; color: #2C75B9; margin-bottom: 5px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; display: block; } 
-        
         .form-control { border-radius: 6px !important; border: 1px solid #c0c6cc !important; padding: 6px 12px !important; height: 36px !important; line-height: 1.42857143 !important; font-size: 13px !important; color: #444 !important; transition: all 0.3s ease; display: block; width: 100%; background-color: #fff; box-sizing: border-box; font-family: inherit; } 
         textarea.form-control { height: auto !important; min-height: 100px !important; resize: vertical; padding: 10px 12px !important; } 
         select.form-control { appearance: auto; } 
         .form-control:focus { border-color: #F29620; box-shadow: 0 0 0 3px rgba(242, 150, 32, 0.15); outline: none; } 
         .form-control[readonly], .form-control[disabled] { background-color: #f4f6f9 !important; color: #7a828a !important; border-color: #e2e7ec !important; cursor: not-allowed; font-weight: 500; } 
         
-        .check-movimento { display: flex; align-items: center; margin-top: 15px; margin-bottom: 10px; } 
+        .check-movimento { display: flex; align-items: center; margin-top: 15px; margin-bottom: 10px; cursor: pointer; } 
         .check-movimento input { margin: 0; margin-right: 8px; width: 16px; height: 16px; cursor: pointer; } 
-        .check-movimento label { margin: 0; font-size: 13px; color: #444; text-transform: uppercase; font-weight: 700; cursor: pointer; } 
+        .check-movimento span { margin: 0; font-size: 13px; color: #444; text-transform: uppercase; font-weight: 700; cursor: pointer; } 
         
-        /* LUPA E ZOOM */ 
         .input-group { display: flex !important; width: 100% !important; align-items: stretch !important; height: 36px !important; } 
         .input-group .form-control { border-top-right-radius: 0 !important; border-bottom-right-radius: 0 !important; flex: 1 !important; margin: 0 !important; z-index: 1; height: 36px !important; } 
-        .input-group-addon { background-color: #f4f6f9 !important; border: 1px solid #c0c6cc !important; border-left: none !important; border-radius: 0 6px 6px 0 !important; width: 40px !important; height: 36px !important; cursor: pointer; padding: 0 !important; margin: 0 !important; background-repeat: no-repeat !important; background-position: center !important; background-size: 16px !important; } 
+        .input-group-addon .fluigicon { display: none !important; } 
+        .input-group-addon { background-color: #f4f6f9 !important; border: 1px solid #c0c6cc !important; border-left: none !important; border-radius: 0 6px 6px 0 !important; width: 40px !important; height: 36px !important; cursor: pointer; padding: 0 !important; margin: 0 !important; background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="16" height="16"><path fill="%232C75B9" d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg>') !important; background-repeat: no-repeat !important; background-position: center !important; background-size: 16px !important; } 
         
         .select2-container { width: 100% !important; } 
         .select2-container .select2-selection--single, .select2-container .select2-selection--multiple { min-height: 36px !important; height: 36px !important; border-radius: 6px !important; border: 1px solid #c0c6cc !important; padding: 0 8px !important; display: flex !important; align-items: center !important; background-color: #fff !important; overflow: hidden !important; } 
@@ -90,51 +91,16 @@
         .select2-container--default .select2-selection--single .select2-selection__rendered { line-height: normal !important; padding: 0 4px !important; font-size: 13px !important; color: #444 !important; width: 100%; } 
         .select2-container--default .select2-selection--single .select2-selection__arrow { height: 34px !important; top: 1px !important; } 
         
-        /* ========================================= 
-           ESTILOS DOS ANEXOS E BOTÕES INJETADOS 
-        ========================================= */ 
-        .caixa-anexo { background-color: #f8fafd; border: 2px dashed #b1c8df; border-radius: 10px; padding: 20px; margin-top: 15px; } 
-        .caixa-anexo label { color: #1e5283 !important; font-size: 14px; display: block; margin-bottom: 10px; } 
-        .fluigFormAttachmentComponent { display: flex; width: 100%; gap: 8px; align-items: center; } 
-        .fluigFormAttachmentComponent input { flex: 1; min-width: 0; } 
-        .fluigFormAttachmentComponent_buttons { flex-shrink: 0; display: flex; gap: 5px; } 
-        .fluigFormAttachmentComponent_buttons .btn i { display: none !important; } 
-        .fluigFormAttachmentComponent_buttons .btn, .btn-anexo-historico { width: 32px !important; height: 32px !important; background-repeat: no-repeat !important; background-position: center !important; background-size: 14px !important; padding: 0 !important; border-radius: 4px !important; transition: all 0.2s ease; cursor: pointer; } 
-        
-        .fluigFormAttachmentBtnDeleteFile { background-color: #d9534f !important; border: 1px solid #d43f3a !important; } 
-        .fluigFormAttachmentBtnUploadFile { background-color: #5cb85c !important; border: 1px solid #4cae4c !important; } 
-        .fluigFormAttachmentBtnViewerFile, .btn-anexo-historico { background-color: #5bc0de !important; border: 1px solid #46b8da !important; } 
-        
         .label-obrigatorio::after { content: " *"; color: #d9534f; font-weight: bold; } 
-        
-        /* Oculta a tabela original (Pai x Filho) para não ocupar espaço na tela */ 
-        .tabelas-ocultas { height: 0px; overflow: hidden; visibility: hidden; } 
-        
-        /* Ajuste do checkbox no modo de visualização para ficar visível se marcado */ 
-        input[type="checkbox"][disabled]:checked { opacity: 1; accent-color: #4cae4c; }
     </style>
 </head>
 <body>
-<div>
+<div class="container-fluid">
 <form name="form" role="form">
 
-    <input type="hidden" name="cpLoginFluig" id="cpLoginFluig">
-    <input type="hidden" name="cpMatriculaSolicitante" id="cpMatriculaSolicitante">
-    <input type="hidden" name="cpDescritor" id="cpDescritor">
-    <input type="hidden" name="cpChapaGestor" id="cpChapaGestor">
-    <input type="hidden" name="cpSolicitanteColigada" id="cpSolicitanteColigada">
-    <input type="hidden" name="cpSolicitanteSecao" id="cpSolicitanteSecao">
-    <input type="hidden" name="cpDtAdmissao" id="cpDtAdmissao">
-    <input type="hidden" name="cp13SalarioImprimir" id="cp13SalarioImprimir">
-    <input type="hidden" name="cpGerenteGeral" id="cpGerenteGeral">
-    <input type="hidden" name="cpSuperintendente" id="cpSuperintendente">
-    <input type="hidden" name="cpDiretor" id="cpDiretor">
-    <input type="hidden" name="cpColigada" id="cpColigada">
-    <input type="hidden" name="cpSalario" id="cpSalario">
-    <input type="hidden" name="CPF" id="CPF">
-    <input type="hidden" name="cpVlrExtenso" id="cpVlrExtenso">
-    <input type="hidden" name="CARTAOUNIK" id="CARTAOUNIK">
-    <input type="hidden" name="cpAcesso" id="cpAcesso">
+    <input type="hidden" name="cpDecisaoRH" id="cpDecisaoRH">
+    <input type="hidden" name="cpReaberturaChamado" id="cpReaberturaChamado">
+    <input type="hidden" name="cpAprovacaoValidacaoKit" id="cpAprovacaoValidacaoKit">
 
     <div class="page-header">
         <h2>SOLICITAÇÃO DE FÉRIAS</h2>
@@ -159,30 +125,6 @@
                     <input type="text" class="form-control" name="nome_solicitante" id="nome_solicitante" readonly>
                 </div>
             </div>
-            <div class="row">
-                <div class="form-group col-md-3">
-                    <label for="funcao_solicitante">Função</label>
-                    <input type="text" class="form-control" name="funcao_solicitante" id="funcao_solicitante" readonly>
-                </div>
-                <div class="form-group col-md-3">
-                    <label for="empresa_solicitante">Empresa</label>
-                    <input type="text" class="form-control" name="empresa_solicitante" id="empresa_solicitante" readonly>
-                </div>
-                <div class="form-group col-md-3">
-                    <label for="depto_solicitante">Departam./Obra</label>
-                    <input type="text" class="form-control" name="depto_solicitante" id="depto_solicitante" readonly>
-                </div>
-                <div class="form-group col-md-3">
-                    <label for="estado_solicitante">Estado</label>
-                    <input type="text" class="form-control" name="estado_solicitante" id="estado_solicitante" readonly>
-                </div>
-            </div>
-            <div class="row">
-                <div class="form-group col-md-12">
-                    <label for="email_solicitante">Email</label>
-                    <input type="email" class="form-control" name="email_solicitante" id="email_solicitante" readonly>
-                </div>
-            </div>
         </div>
     </div>
 
@@ -191,77 +133,122 @@
             <h3 class="panel-title"><i class="fas fa-user"></i> Dados do Colaborador</h3>
         </div>
         <div class="panel-body">
+            
             <div class="row">
-                <div class="form-group col-md-4">
-                    <label for="solicitacao_para">Solicitação para</label>
-                    <select class="form-control" name="solicitacao_para" id="solicitacao_para">
-                        <option value="">Selecione...</option>
-                        <option value="Proprio">Próprio Colaborador</option>
-                        <option value="Outro">Outro Colaborador</option>
-                    </select>
+                <div class="col-md-4 form-group">
+                    <label for="empresaColab" class="label-obrigatorio">Empresa-Filial</label>
+                    <input type="zoom" id="empresaColab" name="empresaColab"
+                           data-zoom="{
+                               'displayKey':'NOME',
+                               'datasetId':'ds_empresaFilial',
+                               'maximumSelectionLength':'1',
+                               'placeholder':'Pesquise a coligada...',
+                               'fields':[
+                                   {'field':'COLIGADA', 'label':'Coligada'},
+                                   {'field':'NOME', 'label':'Nome da Empresa', 'standard':'true','search':'true'},
+                                   {'field':'CODFILIAL', 'label':'Filial'},
+                                   {'field':'NOMEFANTASIAFILIAL', 'label':'Nome Filial', 'search':'true'}
+                               ]
+                           }" class="form-control" />
                 </div>
-                <div class="form-group col-md-8">
-                    <label for="nome_colaborador">Colaborador</label>
-                    <input type="text" class="form-control" name="nome_colaborador" id="nome_colaborador">
+                <div class="col-md-4 form-group">
+                    <label for="dptoObraColab" class="label-obrigatorio">Dpto/Obra</label>
+                    <input type="zoom" id="dptoObraColab" name="dptoObraColab"
+                           data-zoom="{
+                               'displayKey':'DESCRICAO',
+                               'datasetId':'ds_dptoObra',
+                               'maximumSelectionLength':'1',
+                               'placeholder':'Pesquise o dpto/obra...',
+                               'fields':[
+                                   {'field':'CODIGO', 'label':'Código'},
+                                   {'field':'DESCRICAO', 'label':'Descrição do Dpto/Obra', 'standard':'true', 'search':'true'},
+                                   {'field':'CODFILIAL', 'visible':'false'},
+                                   {'field':'CODCOLIGADA', 'visible':'false'}
+                               ]
+                           }" class="form-control" />
                 </div>
-            </div>
-            <div class="row">
-                <div class="form-group col-md-4">
-                    <label for="empresa_colaborador">Empresa</label>
-                    <input type="text" class="form-control" name="empresa_colaborador" id="empresa_colaborador">
-                </div>
-                <div class="form-group col-md-4">
-                    <label for="funcao_colaborador">Função</label>
-                    <input type="text" class="form-control" name="funcao_colaborador" id="funcao_colaborador">
-                </div>
-                <div class="form-group col-md-4">
-                    <label for="gestor_imediato">Gestor Imediato</label>
-                    <input type="text" class="form-control" name="gestor_imediato" id="gestor_imediato">
-                </div>
-            </div>
-            <div class="row">
-                <div class="form-group col-md-3">
-                    <label for="matricula">Matrícula</label>
-                    <input type="text" class="form-control" name="matricula" id="matricula">
-                </div>
-                <div class="form-group col-md-3">
-                    <label for="data_admissao">Data de Admissão</label>
-                    <input type="date" class="form-control" name="data_admissao" id="data_admissao">
-                </div>
-                <div class="form-group col-md-3">
-                    <label for="situacao_colaborador">Situação</label>
-                    <input type="text" class="form-control" name="situacao_colaborador" id="situacao_colaborador">
-                </div>
-                <div class="form-group col-md-3">
-                    <label for="data_fim_contrato">Data Fim do Contrato</label>
-                    <input type="date" class="form-control" name="data_fim_contrato" id="data_fim_contrato">
-                </div>
-            </div>
-            <div class="row">
-                <div class="form-group col-md-12">
-                    <label for="obra_depto_colaborador">Obra/Departamento</label>
-                    <input type="text" class="form-control" name="obra_depto_colaborador" id="obra_depto_colaborador">
+                <div class="col-md-4 form-group">
+                    <label for="nomeColaborador" class="label-obrigatorio">Nome do Colaborador</label>
+                    <input type="zoom" id="nomeColaborador" name="nomeColaborador"
+                           data-zoom="{
+                               'displayKey':'NOME',
+                               'datasetId':'ds_colaboradores',
+                               'maximumSelectionLength':'1',
+                               'placeholder':'Pesquise o colaborador...',
+                               'fields':[
+                                   {'field':'CHAPA', 'label':'Matrícula'},
+                                   {'field':'NOME', 'label':'Nome', 'standard':'true', 'search':'true'},
+                                   {'field':'CARGO', 'visible':'false'},
+                                   {'field':'DATAADMISSAO', 'visible':'false'},
+                                   {'field':'TIPOFUNCIONARIO', 'visible':'false'},
+                                   {'field':'SITUACAO', 'visible':'false'},
+                                   {'field':'CODCOLIGADA', 'visible':'false'},
+                                   {'field':'CODFILIAL', 'visible':'false'},
+                                   {'field':'CODSECAO', 'visible':'false'},
+                                   {'field':'CODFUNCAO', 'visible':'false'},
+                                   {'field':'CBO2002', 'visible':'false'},
+                                   {'field':'CODHORARIO', 'visible':'false'},
+                                   {'field':'HORARIO', 'visible':'false'},
+                                   {'field':'INDINICIOHOR', 'visible':'false'},
+                                   {'field':'SALARIO', 'visible':'false'}
+                               ]
+                           }" class="form-control" />
                 </div>
             </div>
             
-            <hr style="border-top: 1px solid #e2e7ec; margin: 25px 0;">
-            <h4 style="color: #2C75B9; font-weight: 700; margin-bottom: 20px; font-size: 15px; text-transform: uppercase;">Dados do Período Aquisitivo</h4>
             <div class="row">
-                <div class="form-group col-md-3">
-                    <label for="situacao_ferias">Situação das Férias</label>
-                    <input type="text" class="form-control" name="situacao_ferias" id="situacao_ferias" readonly>
+                <div class="col-md-2 form-group">
+                    <label for="matricula">Matrícula</label>
+                    <input type="text" class="form-control" name="matricula" id="matricula" readonly>
                 </div>
-                <div class="form-group col-md-3">
-                    <label for="periodo_aquisitivo_de">Período Aquisitivo (De)</label>
-                    <input type="date" class="form-control" name="periodo_aquisitivo_de" id="periodo_aquisitivo_de" readonly>
+                <div class="col-md-3 form-group">
+                    <label for="dataAdmissao">Data da Admissão</label>
+                    <input type="text" class="form-control" name="dataAdmissao" id="dataAdmissao" readonly>
                 </div>
-                <div class="form-group col-md-3">
-                    <label for="periodo_aquisitivo_ate">Período Aquisitivo (Até)</label>
-                    <input type="date" class="form-control" name="periodo_aquisitivo_ate" id="periodo_aquisitivo_ate" readonly>
+                <div class="col-md-4 form-group">
+                    <label for="cargo">Cargo Atual</label>
+                    <input type="text" class="form-control" name="cargo" id="cargo" readonly>
                 </div>
-                <div class="form-group col-md-3">
-                    <label for="numero_faltas">Número de Faltas</label>
-                    <input type="number" class="form-control" name="numero_faltas" id="numero_faltas" readonly>
+                <div class="col-md-3 form-group">
+                    <label for="salarioColaborador">Salário</label>
+                    <input type="text" class="form-control" name="salarioColaborador" id="salarioColaborador" readonly>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-4 form-group">
+                    <label for="horarioColaborador">Horário</label>
+                    <input type="text" class="form-control" name="horarioColaborador" id="horarioColaborador" readonly>
+                </div>
+                <div class="col-md-4 form-group">
+                    <label for="tipoFuncionario">Tipo Funcionário</label>
+                    <input type="text" class="form-control" name="tipoFuncionario" id="tipoFuncionario" readonly>
+                </div>
+                <div class="col-md-4 form-group">
+                    <label for="gestor">Gestor</label>
+                    <input type="text" class="form-control" name="gestor" id="gestor" readonly>
+                </div>
+            </div>
+            
+            <hr style="border-top: 1px dashed #d1d8e0; margin: 30px 0 20px 0;">
+            <h4 style="color: #2C75B9; font-weight: 700; text-transform: uppercase; font-size: 14px; margin-bottom: 15px;">Dados do Período Aquisitivo</h4>
+            
+            <div class="row">
+                <div class="col-md-3 form-group">
+                    <label for="periodoAqDe">Período Aquisitivo (De)</label>
+                    <input type="text" class="form-control" name="periodoAqDe" id="periodoAqDe" readonly placeholder="DD/MM/YYYY">
+                </div>
+                <div class="col-md-3 form-group">
+                    <label for="periodoAqAte">Período Aquisitivo (Até)</label>
+                    <input type="text" class="form-control" name="periodoAqAte" id="periodoAqAte" readonly placeholder="DD/MM/YYYY">
+                </div>
+                <div class="col-md-3 form-group">
+                    <label for="saldoFerias">Saldo</label>
+                    <input type="number" class="form-control" name="saldoFerias" id="saldoFerias" readonly>
+                </div>
+                <div class="col-md-3 form-group">
+                    <label for="limiteGozo">Limite Gozo</label>
+                    <input type="text" class="form-control" name="limiteGozo" id="limiteGozo" readonly placeholder="DD/MM/YYYY">
                 </div>
             </div>
         </div>
@@ -272,13 +259,33 @@
             <h3 class="panel-title" style="color: #ffffff;"><i class="fas fa-calendar-alt" style="color: #ffffff;"></i> Dados das Férias</h3>
         </div>
         <div class="panel-body">
+
             <div class="row">
-                <div class="form-group col-md-3" id="div_dias_direito">
-                    <label for="dias_direito">Dias de Direito</label>
-                    <input type="number" class="form-control" name="dias_direito" id="dias_direito" readonly>
+                <div class="form-group col-md-2" id="div_data_inicio">
+                    <label for="data_inicio_ferias" class="label-obrigatorio">Data Início</label>
+                    <input type="date" class="form-control" name="data_inicio_ferias" id="data_inicio_ferias">
                 </div>
+                <div class="form-group col-md-3" id="div_dia_semana">
+                    <label for="dia_semana">Dia da Semana (Início)</label>
+                    <input type="text" class="form-control" name="dia_semana" id="dia_semana" readonly>
+                </div>
+                <div class="form-group col-md-2" id="div_data_fim">
+                    <label for="data_fim_ferias" class="label-obrigatorio">Data Fim</label>
+                    <input type="date" class="form-control" name="data_fim_ferias" id="data_fim_ferias">
+                </div>
+                <div class="form-group col-md-2" id="div_dias_ferias">
+                    <label for="dias_ferias">Dias de Férias a gozar</label>
+                    <input type="number" class="form-control" name="dias_ferias" id="dias_ferias" readonly>
+                </div>
+                <div class="form-group col-md-3" id="div_data_pagamento">
+                    <label for="data_pagamento">Data de Pagamento</label>
+                    <input type="date" class="form-control" name="data_pagamento" id="data_pagamento" readonly>
+                </div>
+            </div>
+
+            <div class="row">
                 <div class="form-group col-md-3" id="div_havera_abono">
-                    <label for="havera_abono">Haverá Abono?</label>
+                    <label for="havera_abono" class="label-obrigatorio">Haverá Abono?</label>
                     <select class="form-control" name="havera_abono" id="havera_abono">
                         <option value="">Selecione...</option>
                         <option value="Sim">Sim</option>
@@ -290,40 +297,22 @@
                     <label for="dias_abono">Dias de Abono</label>
                     <input type="number" class="form-control" name="dias_abono" id="dias_abono" readonly>
                 </div>
-                <div class="form-group col-md-3" id="div_dias_ferias">
-                    <label for="dias_ferias">Dias de Férias a gozar</label>
-                    <input type="number" class="form-control" name="dias_ferias" id="dias_ferias" readonly>
-                </div>
-            </div>
-
-            <div class="row">
-                <div class="form-group col-md-3" id="div_data_inicio">
-                    <label for="data_inicio_ferias">Data Início</label>
-                    <input type="date" class="form-control" name="data_inicio_ferias" id="data_inicio_ferias">
-                </div>
-                <div class="form-group col-md-3" id="div_dia_semana">
-                    <label for="dia_semana">Dia da Semana (Início)</label>
-                    <input type="text" class="form-control" name="dia_semana" id="dia_semana" readonly>
-                </div>
-                <div class="form-group col-md-3" id="div_data_fim">
-                    <label for="data_fim_ferias">Data Fim</label>
-                    <input type="date" class="form-control" name="data_fim_ferias" id="data_fim_ferias">
-                </div>
-                <div class="form-group col-md-3" id="div_data_pagamento">
-                    <label for="data_pagamento">Data de Pagamento</label>
-                    <input type="date" class="form-control" name="data_pagamento" id="data_pagamento" readonly>
+                <div class="form-group col-md-3" id="div_dias_direito">
+                    <label for="dias_direito">Dias de Direito</label>
+                    <input type="number" class="form-control" name="dias_direito" id="dias_direito" readonly>
                 </div>
             </div>
 
             <div class="row" id="div_antecipar_13">
                 <div class="form-group col-md-12">
                     <div class="checkbox" style="margin-top: 15px; padding-left: 20px;">
-                        <label style="color: #444 !important; font-weight: normal !important; text-transform: none; letter-spacing: normal;">
+                        <label style="color: #444 !important; font-weight: normal !important; cursor: pointer;">
                             <input type="checkbox" name="antecipar_13" id="antecipar_13"> <strong>Deseja antecipar o pagamento da 1ª parcela do 13º salário?</strong>
                         </label>
                     </div>
                 </div>
             </div>
+
             <div class="row" style="margin-top: 15px;" id="div_observacao">
                 <div class="form-group col-md-12">
                     <label for="observacao_ferias">Observação</label>
@@ -331,304 +320,162 @@
                 </div>
             </div>
 
-            <hr style="border-top: 1px solid #e2e7ec; margin: 25px 0;">
-            
-            <div class="row">
-                <div class="col-md-3 form-group">
-                    <button type="button" class="btn form-control" id="zoomSituacao" style="background-color: #2C75B9; color: white; font-weight: bold; border: none; height: auto; padding: 10px;">
-                        <i class="fas fa-history"></i> Histórico de Situação
-                    </button>
-                </div>
-                <div class="col-md-3 form-group">
-                    <button type="button" class="btn form-control" id="zoomFaltas" style="background-color: #2C75B9; color: white; font-weight: bold; border: none; height: auto; padding: 10px;">
-                        <i class="fas fa-user-times"></i> Histórico de Faltas
-                    </button>
-                </div>
-                <div class="col-md-3 form-group">
-                    <button type="button" class="btn form-control" id="zoomAfastamento" style="background-color: #2C75B9; color: white; font-weight: bold; border: none; height: auto; padding: 10px;">
-                        <i class="fas fa-procedures"></i> Histórico de Afastamentos
-                    </button>
-                </div>
-                <div class="col-md-3 form-group">
-                    <button type="button" class="btn form-control" id="zoomPeriodos" style="background-color: #2C75B9; color: white; font-weight: bold; border: none; height: auto; padding: 10px;">
-                        <i class="fas fa-calendar-check"></i> Histórico de Períodos
-                    </button>
-                </div>
-            </div>
         </div>
     </div>
 
-    <div class="panel panel-info" id="panel-gestor-imediato">
-        <div class="panel-heading" style="background-color: #2C75B9 !important;">
-            <h3 class="panel-title"><i class="fas fa-user-tie"></i> Aprovação - Gestor Imediato</h3>
-        </div>
-        <div class="panel-body">
-            <div class="row">
-                <div class="col-md-6 form-group">
-                    <label>Nome do Aprovador</label>
-                    <input type="text" class="form-control" name="cpNomeAprovador" id="cpNomeAprovador" readonly>
-                </div>
-                <div class="col-md-6 form-group">
-                    <label>Aprovação</label>
-                    <select name="cpAprovarGestor" id="cpAprovarGestor" class="form-control">
-                        <option value="">Selecione...</option>
-                        <option value="1">Aprovado</option>
-                        <option value="2">Reprovado - Com Pendências</option>
-                        <option value="3">Reprovado</option>
-                    </select>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-12 form-group">
-                    <label>Parecer</label>
-                    <textarea name="cpParecerGestor" id="cpParecerGestor" class="form-control" rows="3"></textarea>
-                </div>
-            </div>
-        </div>
-    </div>
 
-    <div class="panel panel-info" id="panel-gestor-atraso">
-        <div class="panel-heading" style="background-color: #d9534f !important;">
-            <h3 class="panel-title"><i class="fas fa-clock"></i> Aprovação - Gestor (Fora do Prazo)</h3>
-        </div>
-        <div class="panel-body">
-            <div class="row">
-                <div class="col-md-6 form-group">
-                    <label>Nome do Aprovador</label>
-                    <input type="text" class="form-control" name="cpNomeAprovador2" id="cpNomeAprovador2" readonly>
-                </div>
-                <div class="col-md-6 form-group">
-                    <label>Aprovação</label>
-                    <select name="cpAprovarGestor2" id="cpAprovarGestor2" class="form-control">
-                        <option value="">Selecione...</option>
-                        <option value="1">Aprovado</option>
-                        <option value="2">Reprovado - Com Pendências</option>
-                        <option value="3">Reprovado</option>
-                    </select>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-12 form-group">
-                    <label>Parecer</label>
-                    <textarea name="cpParecerGestor2" id="cpParecerGestor2" class="form-control" rows="3"></textarea>
-                </div>
-            </div>
-        </div>
-    </div>
+    <div id="historico-wrapper">
 
-    <div class="panel panel-info" id="divAnalise">
-        <div class="panel-heading" style="background-color: #F29620 !important;">
-            <h3 class="panel-title"><i class="fas fa-check-circle"></i> Resposta RH / Validação</h3>
+        <div id="panel-bpo" class="historico-panel">
+            <table class="table tabela-historico" tablename="tb_bpo" id="tb_bpo" noaddbutton="true" nodeletebutton="true" style="margin-bottom: 0; table-layout: fixed;">
+                <thead><tr style="display:none;"><th></th></tr></thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div class="panel panel-info" style="margin-bottom: 20px; width: 100%;">
+                                <div class="panel-heading" style="background-color: #1e5283 !important;">
+                                    <h3 class="panel-title"><i class="fas fa-cogs"></i>&nbsp;<span class="titulo-dinamico">Processamento - Operação BPO</span></h3>
+                                </div>
+                                <div class="panel-body">
+                                    <div class="row">
+                                        <div class="col-md-6 form-group">
+                                            <label>Analista Responsável (BPO)</label>
+                                            <input type="text" name="cpRespGestor2_tb" id="cpRespGestor2_tb" class="form-control" readonly />
+                                        </div>
+                                        <div class="col-md-6 form-group">
+                                            <label class="label-obrigatorio">Decisão do BPO</label>
+                                            <select name="cpDecisaoRH_tb" id="cpDecisaoRH_tb" class="form-control">
+                                                <option value="">Selecione...</option>
+                                                <option value="Correto">Aprovado / Solicitação Correta</option>
+                                                <option value="Incorreto">Devolver para Correção (Solicitante)</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <hr style="border-top: 1px dashed #e2e7ec; margin: 25px 0;">
+                                    <h4 style="color: #2C75B9; font-weight: 700; margin-bottom: 20px; font-size: 15px; text-transform: uppercase;">Flags de Controle da Operação</h4>
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <label class="check-movimento">
+                                                <input type="checkbox" name="cpFlagCadastro_tb" id="cpFlagCadastro_tb">
+                                                <span>Cadastro Lançado</span>
+                                            </label>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="check-movimento">
+                                                <input type="checkbox" name="cpFlagCalculo_tb" id="cpFlagCalculo_tb">
+                                                <span>Cálculo Efetuado</span>
+                                            </label>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="check-movimento">
+                                                <input type="checkbox" name="cpFlagKitFerias_tb" id="cpFlagKitFerias_tb">
+                                                <span>Kit Férias Gerado</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <hr style="border-top: 1px solid #e2e7ec; margin: 25px 0;">
+                                    <div class="row">
+                                        <div class="col-md-12 form-group">
+                                            <label>Parecer / Justificativa</label>
+                                            <textarea class="form-control" rows="3" name="cpParecercol2_tb" id="cpParecercol2_tb" placeholder="Escreva observações gerais ou os motivos se a decisão for Devolver..."></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
-        <div class="panel-body">
-            <div class="row">
-                <div class="col-md-6 form-group">
-                    <label>Analista Responsável (RH)</label>
-                    <input type="text" name="cpRespGestor2" id="cpRespGestor2" class="form-control" readonly />
-                    <input type="hidden" name="cpNomeAprovador3" id="cpNomeAprovador3">
-                </div>
-                <div class="col-md-6 form-group">
-                    <label>Decisão</label>
-                    <select name="cpDecisaoRH" id="cpDecisaoRH" class="form-control">
-                        <option value="">Selecione...</option>
-                        <option value="Correto">Aprovado / Enviar solução</option>
-                        <option value="Incorreto">Devolver / Corrigir Solicitação</option>
-                    </select>
-                    <input type="hidden" name="cpAprovarGestor3" id="cpAprovarGestor3">
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-12 form-group">
-                    <label>Parecer do RH</label>
-                    <textarea class="form-control" rows="3" name="cpParecercol2" id="cpParecercol2" placeholder="Escreva observações ou os motivos da devolução..."></textarea>
-                    <input type="hidden" name="cpParecerGestor3" id="cpParecerGestor3">
-                </div>
-            </div>
-        </div>
-    </div>
 
-    <div class="panel panel-warning" id="divReabertura">
-        <div class="panel-heading" style="background-color: #1e5283 !important;">
-            <h3 class="panel-title"><i class="fas fa-info-circle"></i> Ação Solicitante (Correção)</h3>
+        <div id="panel-correcoes" class="historico-panel">
+            <table class="table tabela-historico" tablename="tb_correcoes" id="tb_correcoes" noaddbutton="true" nodeletebutton="true" style="margin-bottom: 0; table-layout: fixed;">
+                <thead><tr style="display:none;"><th></th></tr></thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div class="panel panel-danger" style="margin-bottom: 20px; width: 100%;">
+                                <div class="panel-heading" style="background-color: #d9534f !important; border-color: #d9534f !important;">
+                                    <h3 class="panel-title" style="color: #ffffff;"><i class="fas fa-exclamation-triangle" style="color: #ffffff;"></i>&nbsp;<span class="titulo-dinamico">Correção da Solicitação</span></h3>
+                                </div>
+                                <div class="panel-body">
+                                    <div class="row">
+                                        <div class="col-md-6 form-group">
+                                            <label class="label-obrigatorio">Ação do Solicitante</label>
+                                            <select class="form-control" name="cpReaberturaChamado_tb" id="cpReaberturaChamado_tb">
+                                                <option value="">Selecione...</option>
+                                                <option value="1">Reencaminhar corrigido para o BPO</option>
+                                                <option value="3">Cancelar Solicitação</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-12 form-group">
+                                            <label class="label-obrigatorio">Resposta / Parecer</label>
+                                            <textarea rows="3" class="form-control" name="cpParecerReabertura_tb" id="cpParecerReabertura_tb" placeholder="Descreva o ajuste feito..."></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
-        <div class="panel-body">
-            <div class="row">
-                <div class="col-md-6 form-group">
-                    <label>Ação do Solicitante</label>
-                    <select class="form-control" name="cpReaberturaChamado" id="cpReaberturaChamado">
-                        <option value="">Selecione...</option>
-                        <option value="2">Finalizar Solicitação</option>
-                        <option value="1">Reencaminhar para o RH</option>
-                        <option value="3">Cancelar Solicitação</option>
-                    </select>
-                    <input type="hidden" name="cpAprovacaoSolicitante" id="cpAprovacaoSolicitante">
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-12 form-group">
-                    <label>Resposta / Parecer</label>
-                    <textarea rows="3" class="form-control" name="cpParecerReabertura" id="cpParecerReabertura" placeholder="Descreva o motivo da sua ação..."></textarea>
-                    <input type="hidden" name="cpParecerAprovacaoSolicitante" id="cpParecerAprovacaoSolicitante">
-                </div>
-            </div>
-        </div>
-    </div>
 
-    <div class="panel panel-info" id="panel-bpo">
-        <div class="panel-heading" style="background-color: #1e5283 !important;">
-            <h3 class="panel-title"><i class="fas fa-cogs"></i> Processamento - Analista BPO</h3>
+        <div id="panel-validar-kit" class="historico-panel">
+            <table class="table tabela-historico" tablename="tb_validar_kit" id="tb_validar_kit" noaddbutton="true" nodeletebutton="true" style="margin-bottom: 0; table-layout: fixed;">
+                <thead><tr style="display:none;"><th></th></tr></thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div class="panel panel-info" style="margin-bottom: 20px; width: 100%;">
+                                <div class="panel-heading" style="background-color: #607D8B !important;">
+                                    <h3 class="panel-title"><i class="fas fa-check-double"></i>&nbsp;<span class="titulo-dinamico">Validar Kit Férias</span></h3>
+                                </div>
+                                <div class="panel-body">
+                                    <div class="row">
+                                        <div class="col-md-6 form-group">
+                                            <label class="label-obrigatorio">Decisão da Validação</label>
+                                            <select name="cpAprovacaoValidacaoKit_tb" id="cpAprovacaoValidacaoKit_tb" class="form-control">
+                                                <option value="">Selecione...</option>
+                                                <option value="1">Validado / Correto</option>
+                                                <option value="2">Incorreto - Devolver para BPO arrumar</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6 form-group">
+                                            <label class="check-movimento" style="margin-top: 30px;">
+                                                <input type="checkbox" name="cpAnexosValidadosKit_tb" id="cpAnexosValidadosKit_tb">
+                                                <span style="color:#d9534f; text-transform: none;">Declaro que li e validei os anexos gerados.</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="row" style="margin-top: 15px;">
+                                        <div class="col-md-12 form-group">
+                                            <label>Parecer / Observações</label>
+                                            <textarea name="cpParecerValidacaoKit_tb" id="cpParecerValidacaoKit_tb" class="form-control" rows="3"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
-        <div class="panel-body">
-            <div class="row" style="margin-bottom: 20px;">
-                <div class="col-md-4 form-group"><button type="button" class="btn form-control" id="zoomLiqFerias" style="background-color: #5bc0de; color: white; font-weight: bold; border: none; height: auto; padding: 10px;"><i class="fas fa-search-dollar"></i> Líquido de Férias</button></div>
-                <div class="col-md-4 form-group"><button type="button" class="btn form-control" id="AvisFer" style="background-color: #5bc0de; color: white; font-weight: bold; border: none; height: auto; padding: 10px;"><i class="fas fa-file-invoice"></i> Aviso de Férias</button></div>
-                <div class="col-md-4 form-group"><button type="button" class="btn form-control" id="Recibo" style="background-color: #5bc0de; color: white; font-weight: bold; border: none; height: auto; padding: 10px;"><i class="fas fa-receipt"></i> Recibo de Férias</button></div>
-            </div>
-            <hr style="border-top: 1px solid #e2e7ec; margin: 25px 0;">
-            <h4 style="color: #2C75B9; font-weight: 700; margin-bottom: 20px; font-size: 15px; text-transform: uppercase;">Flags de Controle</h4>
-            <div class="row">
-                <div class="col-md-4">
-                    <div class="check-movimento">
-                        <input type="checkbox" name="cpFlagCadastro" id="cpFlagCadastro">
-                        <label for="cpFlagCadastro">Cadastro</label>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="check-movimento">
-                        <input type="checkbox" name="cpFlagCalculo" id="cpFlagCalculo">
-                        <label for="cpFlagCalculo">Cálculo</label>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="check-movimento">
-                        <input type="checkbox" name="cpFlagKitFerias" id="cpFlagKitFerias">
-                        <label for="cpFlagKitFerias">Kit Férias</label>
-                    </div>
-                </div>
-            </div>
-            <hr style="border-top: 1px solid #e2e7ec; margin: 25px 0;">
-            <div class="row">
-                <div class="col-md-12 form-group">
-                    <label>Parecer</label>
-                    <textarea name="cpParecerProcessamento" id="cpParecerProcessamento" class="form-control" rows="3"></textarea>
-                </div>
-            </div>
-            <div class="row" style="margin-top: 20px;">
-                <div class="col-md-12">
-                    <label style="margin-bottom: 15px;">Histórico de Aprovação (BPO)</label>
-                    <table class='table' style="width: 100%; border-collapse: collapse; margin-bottom: 0;" id="histAtv20" tablename="histAtv20" noaddbutton="true" nodeletebutton="true">
-                        <thead style="background-color: #f4f6f9; border-bottom: 2px solid #e2e7ec;">
-                            <tr>
-                                <th style="padding: 10px; font-size: 12px; color: #2C75B9; text-transform: uppercase; border: 1px solid #e2e7ec;">Data</th>
-                                <th style="padding: 10px; font-size: 12px; color: #2C75B9; text-transform: uppercase; border: 1px solid #e2e7ec;">Status</th>
-                                <th style="padding: 10px; font-size: 12px; color: #2C75B9; text-transform: uppercase; border: 1px solid #e2e7ec;">Parecer</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td style="padding: 10px; border: 1px solid #e2e7ec;"><input type="text" class="form-control" name="cpHistDataAprAtv20" id="cpHistDataAprAtv20" readonly style="border: none !important; background: transparent !important;" /></td>
-                                <td style="padding: 10px; border: 1px solid #e2e7ec;"><input type="text" class="form-control" name="cpHistAprovacaoAtv20" id="cpHistAprovacaoAtv20" readonly style="border: none !important; background: transparent !important;" /></td>
-                                <td style="padding: 10px; border: 1px solid #e2e7ec;"><input type="text" class="form-control" name="cpHistParecerAtv20" id="cpHistParecerAtv20" readonly style="border: none !important; background: transparent !important;" /></td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-    </div>
 
-    <div class="panel panel-info" id="panel-validar-kit">
-        <div class="panel-heading" style="background-color: #607D8B !important;">
-            <h3 class="panel-title"><i class="fas fa-check-double"></i> Validar Kit Férias (Pós-BPO)</h3>
-        </div>
-        <div class="panel-body">
-            <div class="row">
-                <div class="col-md-6 form-group">
-                    <label class="label-obrigatorio">Validação do Kit</label>
-                    <select name="cpAprovacaoValidacaoKit" id="cpAprovacaoValidacaoKit" class="form-control">
-                        <option value="">Selecione...</option>
-                        <option value="1">Aprovado</option>
-                        <option value="2">Corrigir Solicitação (BPO)</option>
-                    </select>
-                </div>
-                <div class="col-md-6 form-group">
-                    <label>&nbsp;</label>
-                    <div>
-                        <button type="button" class="btn form-control" id="btnIrParaAnexos" style="background-color: #5bc0de; color: white; font-weight: bold; border: none; width: auto; padding: 0 20px;">
-                            <i class="fas fa-paperclip"></i> Ir para Anexos
-                        </button>
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="check-movimento">
-                        <input type="checkbox" name="cpAnexosValidadosKit" id="cpAnexosValidadosKit">
-                        <label for="cpAnexosValidadosKit" class="label-obrigatorio">Anexos Validados</label>
-                    </div>
-                    <small id="msgHabilitarAnexos" style="color: #7a828a; font-size: 11px; display: none;">Clique em "Ir para Anexos" para habilitar esta opção.</small>
-                </div>
-            </div>
-            <div class="row" style="margin-top: 15px;">
-                <div class="col-md-12 form-group">
-                    <label>Parecer Validação Kit</label>
-                    <textarea name="cpParecerValidacaoKit" id="cpParecerValidacaoKit" class="form-control" rows="3"></textarea>
-                </div>
-            </div>
-        </div>
     </div>
-
     <div class="panel panel-info" id="panel-assinar-kit">
         <div class="panel-heading" style="background-color: #9C27B0 !important;">
-            <h3 class="panel-title"><i class="fas fa-file-signature"></i> Assinar Kit Férias</h3>
+            <h3 class="panel-title"><i class="fas fa-file-signature"></i> Assinar Kit Férias (Colaborador)</h3>
         </div>
         <div class="panel-body">
             <div class="row">
                 <div class="col-md-12">
-                    <div class="check-movimento">
+                    <label class="check-movimento">
                         <input type="checkbox" name="cpKitAssinado" id="cpKitAssinado">
-                        <label for="cpKitAssinado" class="label-obrigatorio">Assinado</label>
-                    </div>
-                </div>
-            </div>
-            <hr style="border-top: 1px solid #e2e7ec; margin: 25px 0;">
-            <h4 style="color: #2C75B9; font-weight: 700; margin-bottom: 20px; font-size: 15px; text-transform: uppercase;">Qual o seu grau de satisfação quanto ao atendimento desse chamado?</h4>
-            <div class="row">
-                <div class="col-md-6 form-group">
-                    <label>Avaliação</label>
-                    <select name="cpAprovarAvaliacao" id="cpAprovarAvaliacao" class="form-control">
-                        <option value="">Selecione...</option>
-                        <option value="1">Muito satisfeito</option>
-                        <option value="2">Satisfeito</option>
-                        <option value="3">Insatisfeito (Justifique)</option>
-                        <option value="4">Muito insatisfeito (Justifique)</option>
-                    </select>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-12 form-group">
-                    <label>Observações / Justificativas</label>
-                    <textarea class="form-control" rows="3" name="cpParecerAvaliacao" id="cpParecerAvaliacao"></textarea>
-                </div>
-            </div>
-            <div class="row" style="margin-top: 20px;">
-                <div class="col-md-12">
-                    <table class='table' style="width: 100%; border-collapse: collapse; margin-bottom: 0;" id="histAtv24" tablename="histAtv24" noaddbutton="true" nodeletebutton="true">
-                        <thead style="background-color: #f4f6f9; border-bottom: 2px solid #e2e7ec;">
-                            <tr>
-                                <th style="padding: 10px; font-size: 12px; color: #2C75B9; text-transform: uppercase; border: 1px solid #e2e7ec;">Data</th>
-                                <th style="padding: 10px; font-size: 12px; color: #2C75B9; text-transform: uppercase; border: 1px solid #e2e7ec;">Status</th>
-                                <th style="padding: 10px; font-size: 12px; color: #2C75B9; text-transform: uppercase; border: 1px solid #e2e7ec;">Parecer</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td style="padding: 10px; border: 1px solid #e2e7ec;"><input type="text" class="form-control" name="cpHistDataAprAtv24" id="cpHistDataAprAtv24" readonly style="border: none !important; background: transparent !important;" /></td>
-                                <td style="padding: 10px; border: 1px solid #e2e7ec;"><input type="text" class="form-control" name="cpHistAprovacaoAtv24" id="cpHistAprovacaoAtv24" readonly style="border: none !important; background: transparent !important;" /></td>
-                                <td style="padding: 10px; border: 1px solid #e2e7ec;"><input type="text" class="form-control" name="cpHistParecerAtv24" id="cpHistParecerAtv24" readonly style="border: none !important; background: transparent !important;" /></td>
-                            </tr>
-                        </tbody>
-                    </table>
+                        <span class="label-obrigatorio" style="text-transform: none;">Confirmo que o Kit de Férias foi devidamente assinado</span>
+                    </label>
                 </div>
             </div>
         </div>
@@ -636,219 +483,385 @@
 
     <div class="panel panel-info" id="panel-arquivo-pagamento">
         <div class="panel-heading" style="background-color: #5cb85c !important;">
-            <h3 class="panel-title"><i class="fas fa-file-invoice-dollar"></i> Gerar Arquivo Pagamento</h3>
+            <h3 class="panel-title"><i class="fas fa-file-invoice-dollar"></i> Gerar Arquivo Pagamento (Financeiro)</h3>
         </div>
         <div class="panel-body">
             <div class="row">
                 <div class="col-md-6">
-                    <div class="check-movimento">
+                    <label class="check-movimento">
                         <input type="checkbox" name="cpArquivoBancario" id="cpArquivoBancario">
-                        <label for="cpArquivoBancario" class="label-obrigatorio">Arquivo Bancário Gerado</label>
-                    </div>
+                        <span class="label-obrigatorio" style="text-transform: none;">Arquivo Bancário Gerado</span>
+                    </label>
                 </div>
                 <div class="col-md-6">
-                    <div class="check-movimento">
+                    <label class="check-movimento">
                         <input type="checkbox" name="cpLancamentoFinanceiro" id="cpLancamentoFinanceiro">
-                        <label for="cpLancamentoFinanceiro" class="label-obrigatorio">Lançamento Financeiro Realizado</label>
-                    </div>
+                        <span class="label-obrigatorio" style="text-transform: none;">Lançamento Financeiro Realizado</span>
+                    </label>
                 </div>
             </div>
             <div class="row" style="margin-top: 15px;">
                 <div class="col-md-12 form-group">
-                    <label>Parecer (Opcional)</label>
+                    <label>Observação do Financeiro</label>
                     <textarea name="cpParecerArquivoPagamento" id="cpParecerArquivoPagamento" class="form-control" rows="3"></textarea>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="panel panel-info" id="panel-historico-geral">
-        <div class="panel-heading" style="background-color: #2C75B9 !important;">
-            <h3 class="panel-title"><i class="fas fa-history"></i> Histórico de Aprovação</h3>
-        </div>
-        <div class="panel-body">
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="table-responsive">
-                        <table class="table" id="tabela_historico_aprovacao" tablename="tabela_historico_aprovacao" noaddbutton="true" nodeletebutton="true" style="width: 100%; border-collapse: collapse; margin-bottom: 0;">
-                            <thead style="background-color: #f4f6f9; border-bottom: 2px solid #e2e7ec;">
-                                <tr>
-                                    <th style="padding: 10px; font-size: 12px; color: #2C75B9; text-transform: uppercase; border: 1px solid #e2e7ec; width: 20%;">Etapa</th>
-                                    <th style="padding: 10px; font-size: 12px; color: #2C75B9; text-transform: uppercase; border: 1px solid #e2e7ec; width: 20%;">Usuário</th>
-                                    <th style="padding: 10px; font-size: 12px; color: #2C75B9; text-transform: uppercase; border: 1px solid #e2e7ec; width: 15%;">Data</th>
-                                    <th style="padding: 10px; font-size: 12px; color: #2C75B9; text-transform: uppercase; border: 1px solid #e2e7ec; width: 15%;">Status</th>
-                                    <th style="padding: 10px; font-size: 12px; color: #2C75B9; text-transform: uppercase; border: 1px solid #e2e7ec; width: 30%;">Parecer / Observação</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td style="padding: 10px; border: 1px solid #e2e7ec;">
-                                        <input type="text" class="form-control" name="hist_etapa" id="hist_etapa" readonly style="border: none !important; background: transparent !important;">
-                                    </td>
-                                    <td style="padding: 10px; border: 1px solid #e2e7ec;">
-                                        <input type="text" class="form-control" name="hist_usuario" id="hist_usuario" readonly style="border: none !important; background: transparent !important;">
-                                    </td>
-                                    <td style="padding: 10px; border: 1px solid #e2e7ec;">
-                                        <input type="text" class="form-control" name="hist_data" id="hist_data" readonly style="border: none !important; background: transparent !important;">
-                                    </td>
-                                    <td style="padding: 10px; border: 1px solid #e2e7ec;">
-                                        <input type="text" class="form-control" name="hist_status" id="hist_status" readonly style="border: none !important; background: transparent !important;">
-                                    </td>
-                                    <td style="padding: 10px; border: 1px solid #e2e7ec;">
-                                        <textarea class="form-control" name="hist_parecer" id="hist_parecer" readonly rows="1" style="border: none !important; background: transparent !important; min-height: auto !important;"></textarea>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="tabelas-ocultas">
-        <input type="hidden" name="cpQtdFilhos" id="cpQtdFilhos">
-        <input type="hidden" name="LIQUIDOFERIAS" id="LIQUIDOFERIAS">
-        <input type="hidden" name="VlrDESCONTO" id="VlrDESCONTO">
-        <input type="hidden" name="VlrPROVENTO" id="VlrPROVENTO">
-        <table role="table" class='table' id="tbItens" tablename="tbItens" nodeletebutton="true" noaddbutton="true">
-            <thead>
-                <tr></tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>
-                        <input type="text" name="EVENTO" id="EVENTO">
-                        <input type="text" name="TIPO_EVENTO" id="TIPO_EVENTO">
-                        <input type="text" name="QUANTIDADE" id="QUANTIDADE">
-                        <input type="text" name="PROVENTO" id="PROVENTO">
-                        <input type="text" name="DESCONTO" id="DESCONTO">
-                        <input type="text" name="DATA_PAGTO" id="DATA_PAGTO">
-                        <input type="text" name="LIQUIDO_FERIAS" id="LIQUIDO_FERIAS">
-                    </td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-
 </form>
 </div>
 
 <script>
+    // ------------------------------------------------------------
+    // FUNÇÃO QUE RENUMERA E ORDENA TODOS OS PAINÉIS 
+    // ------------------------------------------------------------
+    function atualizaTitulosPaineis() {
+        // BPO (Ordem: 11, 21, 31...)
+        var bpoIdx = 1;
+        $("select[name^='cpDecisaoRH_tb___']").each(function() {
+            var $tr = $(this).closest("tr");
+            $(this).closest(".panel").find(".titulo-dinamico").text('Processamento - Operação BPO ' + bpoIdx);
+            $tr.css({ "order": (bpoIdx * 10) + 1, "display": "block", "width": "100%" });
+            bpoIdx++;
+        });
+
+        // Correções (Ordem: 12, 22, 32...)
+        var corIdx = 1;
+        $("select[name^='cpReaberturaChamado_tb___']").each(function() {
+            var $tr = $(this).closest("tr");
+            $(this).closest(".panel").find(".titulo-dinamico").text('Correção da Solicitação ' + corIdx);
+            $tr.css({ "order": (corIdx * 10) + 2, "display": "block", "width": "100%" });
+            corIdx++;
+        });
+
+        // Validar Kit (Ordem: 13, 23, 33...)
+        var kitIdx = 1;
+        $("select[name^='cpAprovacaoValidacaoKit_tb___']").each(function() {
+            var $tr = $(this).closest("tr");
+            $(this).closest(".panel").find(".titulo-dinamico").text('Validar Kit Férias ' + kitIdx);
+            $tr.css({ "order": (kitIdx * 10) + 3, "display": "block", "width": "100%" });
+            kitIdx++;
+        });
+    }
+
     $(document).ready(function() {
         
+        // Aplica a ordenação/numeração no load da página
+        setTimeout(atualizaTitulosPaineis, 200);
+        
         // ------------------------------------------------------------
-        // REGRA 1: Controle do campo "Dias de Abono" (Mostrar/Ocultar)
+        // SINCRONIZAÇÃO DE CAMPOS OCULTOS PARA AS CONDIÇÕES DO FLUIG
+        // ------------------------------------------------------------
+        $(document).on('change', "select[name^='cpDecisaoRH_tb___']", function() {
+            $("#cpDecisaoRH").val($(this).val());
+        });
+        
+        $(document).on('change', "select[name^='cpReaberturaChamado_tb___']", function() {
+            $("#cpReaberturaChamado").val($(this).val());
+        });
+        
+        $(document).on('change', "select[name^='cpAprovacaoValidacaoKit_tb___']", function() {
+            $("#cpAprovacaoValidacaoKit").val($(this).val());
+        });
+        // ------------------------------------------------------------
+
+        // ------------------------------------------------------------
+        // BLOQUEIO/LIBERAÇÃO EM CASCATA DOS CAMPOS ZOOM 
+        // ------------------------------------------------------------
+        setTimeout(function() {
+            var atividade = (typeof ATIVIDADE_ATUAL !== 'undefined') ? ATIVIDADE_ATUAL : 0;
+            
+            // Atividades iniciais: aplica o efeito cascata
+            if (atividade == 0 || atividade == 3) {
+                if ($("#empresaColab").val() == null || $("#empresaColab").val() == "") {
+                    if (window["dptoObraColab"]) window["dptoObraColab"].disable(true);
+                }
+                if ($("#dptoObraColab").val() == null || $("#dptoObraColab").val() == "") {
+                    if (window["nomeColaborador"]) window["nomeColaborador"].disable(true);
+                }
+            } 
+            // Demais atividades de fluxo: bloqueia tudo (leitura apenas)
+            else if (atividade > 3) {
+                if (window["empresaColab"]) window["empresaColab"].disable(true);
+                if (window["dptoObraColab"]) window["dptoObraColab"].disable(true);
+                if (window["nomeColaborador"]) window["nomeColaborador"].disable(true);
+            }
+        }, 1200);
+
+        // ------------------------------------------------------------
+        // AUTO-ABRIR PAINEL DE FASES (BPO, CORREÇÃO, VALIDAR KIT)
+        // ------------------------------------------------------------
+        setTimeout(function() {
+            var atividade = (typeof ATIVIDADE_ATUAL !== 'undefined') ? ATIVIDADE_ATUAL : 0;
+            
+            // Etapa 4 (BPO)
+            if (atividade == 4) {
+                var temCaixaAberta = false;
+                $("select[name^='cpDecisaoRH_tb___']").each(function() {
+                    if ($(this).attr('readonly') !== 'readonly' && !$(this).prop('disabled')) {
+                        temCaixaAberta = true;
+                    }
+                });
+                if (!temCaixaAberta) {
+                    var idx = wdkAddChild('tb_bpo');
+                    if (typeof NOME_ATUAL !== 'undefined') {
+                        $("#cpRespGestor2_tb___" + idx).val(NOME_ATUAL);
+                    }
+                }
+            }
+
+            // Etapa 6 (Correção)
+            if (atividade == 6) {
+                var temCaixaAberta = false;
+                $("select[name^='cpReaberturaChamado_tb___']").each(function() {
+                    if ($(this).attr('readonly') !== 'readonly' && !$(this).prop('disabled')) {
+                        temCaixaAberta = true;
+                    }
+                });
+                
+                if (!temCaixaAberta) {
+                    wdkAddChild('tb_correcoes');
+                }
+            }
+
+            // Etapa 23 (Validar Kit)
+            if (atividade == 23) {
+                var temCaixaAberta = false;
+                $("select[name^='cpAprovacaoValidacaoKit_tb___']").each(function() {
+                    if ($(this).attr('readonly') !== 'readonly' && !$(this).prop('disabled')) {
+                        temCaixaAberta = true;
+                    }
+                });
+                if (!temCaixaAberta) {
+                    wdkAddChild('tb_validar_kit');
+                }
+            }
+
+            // Atualiza a numeração de títulos sempre depois de criar uma linha nova!
+            atualizaTitulosPaineis();
+
+        }, 600);
+
+        // ------------------------------------------------------------
+        // REGRAS DE FÉRIAS E CÁLCULO DE DATAS
         // ------------------------------------------------------------
         function controlarCampoAbono() {
             var opcaoAbono = $('#havera_abono').val();
-            
-            // Retorna o ecrã ao estado padrão antes de aplicar a regra
             $('#div_dias_direito, #div_dias_ferias, #div_data_inicio, #div_dia_semana, #div_data_fim, #div_antecipar_13').show();
-            
             if (opcaoAbono === 'Somente Abono') {
-                // Desbloqueia dias de abono e oculta os restantes
                 $('#dias_abono').prop('readonly', false);
                 if ($('#dias_abono').val() == '0') $('#dias_abono').val('');
-                
                 $('#div_dias_direito, #div_dias_ferias, #div_data_inicio, #div_dia_semana, #div_data_fim, #div_antecipar_13').hide();
-                
-                // Desbloqueia Data Pagamento para o utilizador preencher, uma vez que a Data Início sumiu
                 $('#data_pagamento').prop('readonly', false);
-
             } else if (opcaoAbono === 'Sim') {
-                // Desbloqueia dias de abono, deixa resto visível
                 $('#dias_abono').prop('readonly', false);
                 if ($('#dias_abono').val() == '0') $('#dias_abono').val('');
-                
-                // Bloqueia Data Pagamento para garantir o cálculo automático
                 $('#data_pagamento').prop('readonly', true);
             } else {
-                // Bloqueia e zera dias de abono
                 $('#dias_abono').prop('readonly', true).val(0);
-                
-                // Bloqueia Data Pagamento para garantir o cálculo automático
                 $('#data_pagamento').prop('readonly', true);
             }
         }
 
         controlarCampoAbono();
+        $('#havera_abono').on('change', function() { controlarCampoAbono(); });
 
-        $('#havera_abono').on('change', function() {
-            controlarCampoAbono();
-        });
-
-
-        // ------------------------------------------------------------
-        // REGRA 2: Cálculo Automático dos "Dias de Férias a gozar"
-        // ------------------------------------------------------------
         function calcularDiasFerias() {
             var dtInicioVal = $('#data_inicio_ferias').val();
             var dtFimVal = $('#data_fim_ferias').val();
-
             if (dtInicioVal && dtFimVal) {
                 var dtInicio = new Date(dtInicioVal + 'T00:00:00');
                 var dtFim = new Date(dtFimVal + 'T00:00:00');
-
                 if (dtFim >= dtInicio) {
                     var diffTempo = Math.abs(dtFim - dtInicio);
                     var diffDias = Math.ceil(diffTempo / (1000 * 60 * 60 * 24)) + 1;
                     $('#dias_ferias').val(diffDias);
-                } else {
-                    $('#dias_ferias').val(0);
-                }
-            } else {
-                $('#dias_ferias').val('');
-            }
+                } else { $('#dias_ferias').val(0); }
+            } else { $('#dias_ferias').val(''); }
         }
 
-        $('#data_inicio_ferias, #data_fim_ferias').on('change', function() {
-            calcularDiasFerias();
-        });
-
-
-        // ------------------------------------------------------------
-        // REGRA 3: Cálculo Automático do "Dia da Semana (Início)"
-        // ------------------------------------------------------------
         function calcularDiaSemana() {
             var dtInicioVal = $('#data_inicio_ferias').val();
-            
             if (dtInicioVal) {
                 var diasSemana = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'];
                 var data = new Date(dtInicioVal + 'T00:00:00');
-                var diaIndex = data.getDay();
-                $('#dia_semana').val(diasSemana[diaIndex]);
-            } else {
-                $('#dia_semana').val('');
-            }
+                $('#dia_semana').val(diasSemana[data.getDay()]);
+            } else { $('#dia_semana').val(''); }
         }
 
-        // ------------------------------------------------------------
-        // REGRA 4: Cálculo Automático da "Data de Pagamento"
-        // ------------------------------------------------------------
         function calcularDataPagamento() {
             var dtInicioVal = $('#data_inicio_ferias').val();
-            
             if (dtInicioVal) {
                 var dtPagamento = new Date(dtInicioVal + 'T00:00:00');
                 dtPagamento.setDate(dtPagamento.getDate() - 3);
-                
                 var ano = dtPagamento.getFullYear();
                 var mes = String(dtPagamento.getMonth() + 1).padStart(2, '0');
                 var dia = String(dtPagamento.getDate()).padStart(2, '0');
-                
                 $('#data_pagamento').val(ano + '-' + mes + '-' + dia);
-            } else {
-                $('#data_pagamento').val('');
-            }
+            } else { $('#data_pagamento').val(''); }
         }
 
-        $('#data_inicio_ferias').on('change', function() {
-            calcularDiaSemana();
-            calcularDataPagamento();
-        });
-
+        $('#data_inicio_ferias, #data_fim_ferias').on('change', function() { calcularDiasFerias(); });
+        $('#data_inicio_ferias').on('change', function() { calcularDiaSemana(); calcularDataPagamento(); });
     });
+
+    // ------------------------------------------------------------
+    // BUSCA DO GESTOR VIA AJAX 
+    // ------------------------------------------------------------
+    function buscarGestorAjax(codSecao, codColigada, callbackSucesso, callbackErro) {
+        var requestData = { "name": "ds_gestoresColaboradoresSecao", "fields": [], "constraints": [ { "_field": "CODSECAO", "_initialValue": String(codSecao).trim(), "_finalValue": String(codSecao).trim(), "_type": 1, "_likeSearch": false }, { "_field": "CODCOLIGADA", "_initialValue": String(codColigada).trim(), "_finalValue": String(codColigada).trim(), "_type": 1, "_likeSearch": false } ], "order": [] };
+        var processarRetorno = function(data) { var content = []; if (data && Array.isArray(data.values)) { content = data.values; } else if (data && data.content && Array.isArray(data.content.values)) { content = data.content.values; } else if (data && Array.isArray(data.content)) { content = data.content; } else if (Array.isArray(data)) { content = data; } callbackSucesso(content); };
+        var tentarFallback = function() { $.ajax({ url: '/ecm/api/rest/ecm/dataset/getDataset', type: 'POST', contentType: 'application/json', data: JSON.stringify(requestData), success: processarRetorno, error: callbackErro }); };
+        try { if (typeof window.parent !== 'undefined' && window.parent.WCMAPI) { window.parent.WCMAPI.Create({ url: "/api/public/ecm/dataset/datasets/", type: "POST", contentType: "application/json", data: JSON.stringify(requestData), success: processarRetorno, error: function(err) { tentarFallback(); } }); } else { tentarFallback(); } } catch(e) { tentarFallback(); }
+    }
+
+    // ------------------------------------------------------------
+    // BUSCA DO PERÍODO AQUISITIVO VIA AJAX 
+    // ------------------------------------------------------------
+    function buscarPeriodoAquisitivoAjax(codColigada, chapa, callbackSucesso, callbackErro) {
+        var requestData = { 
+            "name": "ds_periodoAquisitivo", 
+            "fields": [], 
+            "constraints": [ 
+                { "_field": "CODCOLIGADA", "_initialValue": String(codColigada).trim(), "_finalValue": String(codColigada).trim(), "_type": 1, "_likeSearch": false }, 
+                { "_field": "CHAPA", "_initialValue": String(chapa).trim(), "_finalValue": String(chapa).trim(), "_type": 1, "_likeSearch": false } 
+            ], 
+            "order": [] 
+        };
+        var processarRetorno = function(data) { 
+            var content = []; 
+            if (data && Array.isArray(data.values)) { content = data.values; } 
+            else if (data && data.content && Array.isArray(data.content.values)) { content = data.content.values; } 
+            else if (data && Array.isArray(data.content)) { content = data.content; } 
+            else if (Array.isArray(data)) { content = data; } 
+            callbackSucesso(content); 
+        };
+        var tentarFallback = function() { $.ajax({ url: '/ecm/api/rest/ecm/dataset/getDataset', type: 'POST', contentType: 'application/json', data: JSON.stringify(requestData), success: processarRetorno, error: callbackErro }); };
+        try { if (typeof window.parent !== 'undefined' && window.parent.WCMAPI) { window.parent.WCMAPI.Create({ url: "/api/public/ecm/dataset/datasets/", type: "POST", contentType: "application/json", data: JSON.stringify(requestData), success: processarRetorno, error: function(err) { tentarFallback(); } }); } else { tentarFallback(); } } catch(e) { tentarFallback(); }
+    }
+
+    // ------------------------------------------------------------
+    // INTEGRAÇÕES E ZOOMS DE COLABORADOR (CASCATA)
+    // ------------------------------------------------------------
+    window.setSelectedZoomItem = function(selectedItem) {
+        // 1. QUANDO SELECIONAR A EMPRESA-FILIAL
+        if (selectedItem.inputId == "empresaColab") {
+            window["dptoObraColab"].disable(false);
+            
+            var filter = "CODCOLIGADA," + selectedItem.COLIGADA;
+            if (selectedItem.CODFILIAL) { filter += ",CODFILIAL," + selectedItem.CODFILIAL; }
+            reloadZoomFilterValues("dptoObraColab", filter);
+
+            // Guarda a Coligada e Filial em variáveis globais para a próxima etapa
+            window.ColigadaSelecionada = selectedItem.COLIGADA;
+            window.FilialSelecionada = selectedItem.CODFILIAL || "";
+        }
+
+        // 2. QUANDO SELECIONAR O DPTO/OBRA
+        if (selectedItem.inputId == "dptoObraColab") {
+            window["nomeColaborador"].disable(false);
+            
+            // Concatena Seção, Coligada e Filial no filtro do Colaborador
+            var filterColab = "CODSECAO," + selectedItem.CODIGO;
+            
+            // Resgata a coligada/filial das variáveis globais
+            var codCol = selectedItem.CODCOLIGADA || window.ColigadaSelecionada;
+            var codFil = selectedItem.CODFILIAL || window.FilialSelecionada;
+
+            if (codCol) { filterColab += ",CODCOLIGADA," + codCol; }
+            if (codFil) { filterColab += ",CODFILIAL," + codFil; }
+
+            // Recarrega o zoom de Colaboradores aplicando todos os filtros juntos
+            reloadZoomFilterValues("nomeColaborador", filterColab);
+        }
+
+        if (selectedItem.inputId == "nomeColaborador") {
+            $("#matricula").val(selectedItem.CHAPA || "");
+            $("#cargo").val(selectedItem.CARGO || "");
+            $("#dataAdmissao").val(selectedItem.DATAADMISSAO || "");
+            
+            $("#tipoFuncionario").val(selectedItem.TIPOFUNCIONARIO || "");
+            $("#salarioColaborador").val(selectedItem.SALARIO || "");
+            $("#horarioColaborador").val(selectedItem.HORARIO || "");
+            $("#gestor").val("Buscando gestor...");
+
+            // NOVA LÓGICA: Preencher o Período Aquisitivo dinamicamente
+            setTimeout(function() {
+                var chapa = selectedItem.CHAPA || "";
+                var codColigada = selectedItem.CODCOLIGADA || window.ColigadaSelecionada;
+                
+                if (chapa !== "" && codColigada !== "") {
+                    buscarPeriodoAquisitivoAjax(codColigada, chapa, function(content) {
+                        if (content && content.length > 0) {
+                            var row = content[0];
+                            if (row.ERRO) {
+                                console.error("Erro na leitura do dataset de período aquisitivo.");
+                                return;
+                            }
+                            
+                            $("#periodoAqDe").val(row.INICIOPERAQUIS || "");
+                            $("#periodoAqAte").val(row.FIMPERAQUIS || "");
+                            $("#limiteGozo").val(row.LIMITE || "");
+                            
+                            // Tratar o saldo para campo "number" transformando vírgula em ponto
+                            var saldoStr = row.SALDO || "";
+                            var saldoFormatado = parseFloat(saldoStr.replace(",", "."));
+                            $("#saldoFerias").val(!isNaN(saldoFormatado) ? saldoFormatado : "");
+
+                        } else {
+                            $("#periodoAqDe, #periodoAqAte, #saldoFerias, #limiteGozo").val("");
+                        }
+                    }, function(err) { 
+                        console.error("Falha de comunicação na busca do período aquisitivo."); 
+                    });
+                }
+            }, 250);
+
+            setTimeout(function() {
+                var codSecao = Array.isArray(selectedItem.CODSECAO) ? selectedItem.CODSECAO[0] : selectedItem.CODSECAO;
+                var codColigada = Array.isArray(selectedItem.CODCOLIGADA) ? selectedItem.CODCOLIGADA[0] : selectedItem.CODCOLIGADA;
+                if (codSecao && codColigada) {
+                    buscarGestorAjax(codSecao, codColigada, function(content) {
+                        if (content && content.length > 0) {
+                            var row = content[0];
+                            if (row.ERRO) { $("#gestor").val("Erro ao ler integração (F12)"); return; }
+                            var codGestor = row.CHAPASUBST && String(row.CHAPASUBST) !== "null" ? String(row.CHAPASUBST).trim() : "";
+                            var nomeGestor = row.NOME1 && String(row.NOME1) !== "null" ? String(row.NOME1).trim() : "";
+                            if (codGestor !== "" && nomeGestor !== "") { $("#gestor").val(codGestor + " - " + nomeGestor);
+                            } else if (nomeGestor !== "") { $("#gestor").val(nomeGestor);
+                            } else if (codGestor !== "") { $("#gestor").val(codGestor);
+                            } else { $("#gestor").val("Gestor cadastrado sem nome ou código"); }
+                        } else { $("#gestor").val("Nenhum gestor encontrado na tabela"); }
+                    }, function(err) { $("#gestor").val("Falha de comunicação (401)"); });
+                } else { $("#gestor").val("Colaborador sem Seção/Coligada"); }
+            }, 150);
+        }
+    }
+
+    window.removedZoomItem = function(removedItem) {
+        if (removedItem.inputId == "empresaColab") {
+            if(window["dptoObraColab"]) { window["dptoObraColab"].clear(); window["dptoObraColab"].disable(true); }
+            if(window["nomeColaborador"]) { window["nomeColaborador"].clear(); window["nomeColaborador"].disable(true); }
+            limparDadosColaborador();
+
+            // Limpa a memória das variáveis de filtro para evitar vazamento entre seleções
+            window.ColigadaSelecionada = "";
+            window.FilialSelecionada = "";
+        }
+        if (removedItem.inputId == "dptoObraColab") {
+            if(window["nomeColaborador"]) { window["nomeColaborador"].clear(); window["nomeColaborador"].disable(true); }
+            limparDadosColaborador();
+        }
+        if (removedItem.inputId == "nomeColaborador") {
+            limparDadosColaborador();
+        }
+    }
+
+    function limparDadosColaborador() {
+        $("#matricula, #cargo, #dataAdmissao, #tipoFuncionario, #salarioColaborador, #horarioColaborador, #gestor").val("");
+        $("#periodoAqDe, #periodoAqAte, #saldoFerias, #limiteGozo").val("");
+    }
 </script>
 
 </body>
