@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Solicitação de Férias - JAM Engenharia</title>
+    <title>Solicitação de Férias</title>
     <meta charset="utf-8">
     
     <link type="text/css" rel="stylesheet" href="/style-guide/css/fluig-style-guide.min.css"/>
@@ -275,7 +275,7 @@
                 </div>
                 <div class="form-group col-md-2" id="div_dias_ferias">
                     <label for="dias_ferias">Dias de Férias a gozar</label>
-                    <input type="number" class="form-control" name="dias_ferias" id="dias_ferias" readonly>
+                    <input type="number" class="form-control" name="dias_ferias" id="dias_ferias">
                 </div>
                 <div class="form-group col-md-3" id="div_data_pagamento">
                     <label for="data_pagamento">Data de Pagamento</label>
@@ -298,7 +298,7 @@
                     <input type="number" class="form-control" name="dias_abono" id="dias_abono" readonly>
                 </div>
                 <div class="form-group col-md-3" id="div_dias_direito">
-                    <label for="dias_direito">Dias de Direito</label>
+                    <label for="dias_direito">Dias Totais (Férias + Abono)</label>
                     <input type="number" class="form-control" name="dias_direito" id="dias_direito" readonly>
                 </div>
             </div>
@@ -665,20 +665,83 @@
         }
 
         controlarCampoAbono();
-        $('#havera_abono').on('change', function() { controlarCampoAbono(); });
+        $('#havera_abono').on('change', function() { 
+            controlarCampoAbono(); 
+            // Re-avalia o cenário de acordo com os campos preenchidos
+            if ($('#data_fim_ferias').val() !== "") {
+                calcularPorDatas();
+            } else if ($('#dias_ferias').val() !== "") {
+                calcularPorDias();
+            } 
+        });
 
-        function calcularDiasFerias() {
+        function mostrarAviso30Dias(dias, abono) {
+            var msg = 'A soma dos dias de férias (' + dias + ') com os dias de abono (' + abono + ') não pode ultrapassar 30 dias!';
+            if (typeof FLUIGC !== 'undefined') {
+                FLUIGC.toast({ title: 'Atenção: ', message: msg, type: 'warning' });
+            } else {
+                alert(msg);
+            }
+        }
+
+        function calcularPorDatas() {
             var dtInicioVal = $('#data_inicio_ferias').val();
             var dtFimVal = $('#data_fim_ferias').val();
+            var diasAbono = parseInt($('#dias_abono').val()) || 0;
+            
             if (dtInicioVal && dtFimVal) {
                 var dtInicio = new Date(dtInicioVal + 'T00:00:00');
                 var dtFim = new Date(dtFimVal + 'T00:00:00');
+                
                 if (dtFim >= dtInicio) {
                     var diffTempo = Math.abs(dtFim - dtInicio);
                     var diffDias = Math.ceil(diffTempo / (1000 * 60 * 60 * 24)) + 1;
-                    $('#dias_ferias').val(diffDias);
-                } else { $('#dias_ferias').val(0); }
-            } else { $('#dias_ferias').val(''); }
+                    var totalDias = diffDias + diasAbono;
+
+                    if (totalDias > 30) {
+                        mostrarAviso30Dias(diffDias, diasAbono);
+                        $('#data_fim_ferias').val(''); 
+                        $('#dias_ferias').val('');
+                        $('#dias_direito').val('');
+                    } else {
+                        $('#dias_ferias').val(diffDias);
+                        $('#dias_direito').val(totalDias);
+                    }
+                } else { 
+                    $('#dias_ferias').val(''); 
+                    $('#dias_direito').val('');
+                }
+            }
+        }
+
+        function calcularPorDias() {
+            var dtInicioVal = $('#data_inicio_ferias').val();
+            var diasFerias = parseInt($('#dias_ferias').val());
+            var diasAbono = parseInt($('#dias_abono').val()) || 0;
+            
+            if (dtInicioVal && !isNaN(diasFerias) && diasFerias > 0) {
+                var totalDias = diasFerias + diasAbono;
+                
+                if (totalDias > 30) {
+                    mostrarAviso30Dias(diasFerias, diasAbono);
+                    $('#dias_ferias').val('');
+                    $('#data_fim_ferias').val('');
+                    $('#dias_direito').val('');
+                } else {
+                    var dtInicio = new Date(dtInicioVal + 'T00:00:00');
+                    var dtFim = new Date(dtInicio);
+                    
+                    // Subtrai 1 pois o dia de início já conta como 1 dia de férias
+                    dtFim.setDate(dtFim.getDate() + (diasFerias - 1));
+                    
+                    var ano = dtFim.getFullYear();
+                    var mes = String(dtFim.getMonth() + 1).padStart(2, '0');
+                    var dia = String(dtFim.getDate()).padStart(2, '0');
+                    
+                    $('#data_fim_ferias').val(ano + '-' + mes + '-' + dia);
+                    $('#dias_direito').val(totalDias);
+                }
+            }
         }
 
         function calcularDiaSemana() {
@@ -694,7 +757,7 @@
             var dtInicioVal = $('#data_inicio_ferias').val();
             if (dtInicioVal) {
                 var dtPagamento = new Date(dtInicioVal + 'T00:00:00');
-                dtPagamento.setDate(dtPagamento.getDate() - 3);
+                dtPagamento.setDate(dtPagamento.getDate() - 2);
                 var ano = dtPagamento.getFullYear();
                 var mes = String(dtPagamento.getMonth() + 1).padStart(2, '0');
                 var dia = String(dtPagamento.getDate()).padStart(2, '0');
@@ -702,8 +765,43 @@
             } else { $('#data_pagamento').val(''); }
         }
 
-        $('#data_inicio_ferias, #data_fim_ferias').on('change', function() { calcularDiasFerias(); });
-        $('#data_inicio_ferias').on('change', function() { calcularDiaSemana(); calcularDataPagamento(); });
+        // Gatilhos de Alteração:
+        $('#data_inicio_ferias').on('change', function() { 
+            calcularDiaSemana(); 
+            calcularDataPagamento();
+            
+            // Traz automaticamente 30 dias (descontando o abono, se houver) caso o campo esteja vazio
+            if ($('#dias_ferias').val() === "") {
+                var diasAbono = parseInt($('#dias_abono').val()) || 0;
+                var diasPadrao = 30 - diasAbono;
+                $('#dias_ferias').val(diasPadrao > 0 ? diasPadrao : 30);
+            }
+
+            calcularPorDias();
+        });
+        
+        $('#data_fim_ferias').on('change', function() { calcularPorDatas(); });
+        $('#dias_ferias').on('change keyup', function() { calcularPorDias(); });
+        
+        // NOVO AJUSTE: Inteligência de subtração automática no evento do Abono
+        $('#dias_abono').on('change keyup', function() { 
+            var abono = parseInt($(this).val()) || 0;
+            var feriasAtual = parseInt($('#dias_ferias').val()) || 0;
+            
+            // Se o usuário digitar o abono e a soma estourar os 30 dias,
+            // subtraímos automaticamente dos dias de férias ao invés de dar erro.
+            if ((feriasAtual + abono) > 30) {
+                var novoFerias = 30 - abono;
+                $('#dias_ferias').val(novoFerias > 0 ? novoFerias : 0);
+            }
+
+            // Prossegue com o cálculo das datas baseando-se no novo cenário ajustado
+            if ($('#dias_ferias').val() !== "" && $('#data_inicio_ferias').val() !== "") {
+                calcularPorDias();
+            } else if ($('#data_fim_ferias').val() !== "") {
+                calcularPorDatas();
+            } 
+        });
     });
 
     // ------------------------------------------------------------
@@ -862,6 +960,38 @@
         $("#matricula, #cargo, #dataAdmissao, #tipoFuncionario, #salarioColaborador, #horarioColaborador, #gestor").val("");
         $("#periodoAqDe, #periodoAqAte, #saldoFerias, #limiteGozo").val("");
     }
+
+    // ------------------------------------------------------------
+    // VALIDAÇÃO DE FRONT-END (ANTES DE ENVIAR)
+    // ------------------------------------------------------------
+    window.beforeSendValidate = function(numState, nextState) {
+        var atividade = (typeof ATIVIDADE_ATUAL !== 'undefined') ? ATIVIDADE_ATUAL : 0;
+        var valid = true;
+
+        if (atividade == 4) { // Operação BPO
+            $("select[name^='cpDecisaoRH_tb___']").each(function() {
+                // Pega apenas a caixa de decisão ativa da tabela Paixão Filha
+                if (!$(this).prop('disabled') && $(this).attr('readonly') !== 'readonly') {
+                    if ($(this).val() === "Correto") {
+                        var $tr = $(this).closest("tr");
+                        var f1 = $tr.find("input[name^='cpFlagCadastro_tb___']").is(":checked");
+                        var f2 = $tr.find("input[name^='cpFlagCalculo_tb___']").is(":checked");
+                        var f3 = $tr.find("input[name^='cpFlagKitFerias_tb___']").is(":checked");
+
+                        if (!f1 || !f2 || !f3) {
+                            if (typeof FLUIGC !== 'undefined') {
+                                FLUIGC.toast({ title: 'Atenção:', message: 'Para aprovar e avançar, as 3 Flags de Controle da Operação devem estar marcadas!', type: 'warning' });
+                            } else {
+                                alert('Para aprovar e avançar, as 3 Flags de Controle da Operação devem estar marcadas!');
+                            }
+                            valid = false;
+                        }
+                    }
+                }
+            });
+        }
+        return valid;
+    };
 </script>
 
 </body>
